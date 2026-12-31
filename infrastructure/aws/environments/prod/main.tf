@@ -1,6 +1,6 @@
 locals {
   github_owner_id      = "60064536"
-  github_repository_id = "1163265792"
+  github_repository_id = "1519315710"
   github_owner         = split("/", var.github_repository)[0]
   github_oidc_prefix   = "repo:${local.github_owner}@${local.github_owner_id}/heat-chronicle@${local.github_repository_id}"
 

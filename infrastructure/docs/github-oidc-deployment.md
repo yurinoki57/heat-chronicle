@@ -4,7 +4,7 @@
 
 - issuer: `https://token.actions.githubusercontent.com`
 - audience: `sts.amazonaws.com`（`StringEquals`）
-- subject: `repo:yurinoki57@60064536/heat-chronicle@1163265792:ref:refs/heads/release/prod`（`StringEquals`）
+- subject: `repo:yurinoki57@60064536/heat-chronicle@1519315710:ref:refs/heads/release/prod`（`StringEquals`）
 - action: `sts:AssumeRoleWithWebIdentity`
 
 Deploy Backend / Deploy Frontendの手動実行でも`release/prod`を指定します。
