@@ -1,0 +1,43 @@
+# --- AWS デプロイ関連 ---
+
+resource "github_actions_secret" "aws_role_arn" {
+  repository  = var.github_repository
+  secret_name = "AWS_ROLE_ARN"
+  value       = var.aws_role_arn
+}
+
+resource "github_actions_variable" "aws_region" {
+  repository    = var.github_repository
+  variable_name = "AWS_REGION"
+  value         = var.aws_region
+}
+
+resource "github_actions_variable" "cloudfront_distribution_id" {
+  repository    = var.github_repository
+  variable_name = "CLOUDFRONT_DISTRIBUTION_ID"
+  value         = var.cloudfront_distribution_id
+}
+
+resource "github_actions_variable" "ecr_repository_url" {
+  repository    = var.github_repository
+  variable_name = "ECR_REPOSITORY_URL"
+  value         = var.ecr_repository_url
+}
+
+resource "github_actions_variable" "lambda_function_name" {
+  repository    = var.github_repository
+  variable_name = "LAMBDA_FUNCTION_NAME"
+  value         = var.lambda_function_name
+}
+
+resource "github_actions_variable" "vite_api_url" {
+  repository    = var.github_repository
+  variable_name = "VITE_API_URL"
+  value         = var.vite_api_url
+}
+
+resource "github_actions_variable" "s3_bucket_name" {
+  repository    = var.github_repository
+  variable_name = "S3_BUCKET_NAME"
+  value         = var.s3_bucket_name
+}
