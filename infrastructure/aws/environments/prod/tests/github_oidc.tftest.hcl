@@ -106,10 +106,10 @@ run "only_public_release_branch_can_deploy" {
       length(one(data.aws_iam_policy_document.github_actions_assume_role.statement).condition) == 4 &&
       alltrue([for c in one(data.aws_iam_policy_document.github_actions_assume_role.statement).condition : c.test == "StringEquals"]) &&
       tomap({ for c in one(data.aws_iam_policy_document.github_actions_assume_role.statement).condition : c.variable => toset(c.values) }) == tomap({
-        "token.actions.githubusercontent.com:repository_id"       = toset(["1163265792"])
+        "token.actions.githubusercontent.com:repository_id"       = toset(["1519315710"])
         "token.actions.githubusercontent.com:repository_owner_id" = toset(["60064536"])
         "token.actions.githubusercontent.com:aud"                 = toset(["sts.amazonaws.com"])
-        "token.actions.githubusercontent.com:sub"                 = toset(["repo:yurinoki57@60064536/heat-chronicle@1163265792:ref:refs/heads/release/prod"])
+        "token.actions.githubusercontent.com:sub"                 = toset(["repo:yurinoki57@60064536/heat-chronicle@1519315710:ref:refs/heads/release/prod"])
       })
     )
     error_message = "Allow only the GitHub OIDC provider, STS audience and existing public release/prod branch using exact conditions."
@@ -118,18 +118,18 @@ run "only_public_release_branch_can_deploy" {
     condition = alltrue([
       for subject in [
         "repo:former-owner/heat-chronicle:ref:refs/heads/release/prod",
-        "repo:former-owner@60064536/heat-chronicle@1163265792:ref:refs/heads/release/prod",
+        "repo:former-owner@60064536/heat-chronicle@1519315710:ref:refs/heads/release/prod",
         "repo:yurinoki57/heat-chronicle:ref:refs/heads/release/prod",
-        "repo:yurinoki57@1/heat-chronicle@1163265792:ref:refs/heads/release/prod",
+        "repo:yurinoki57@1/heat-chronicle@1519315710:ref:refs/heads/release/prod",
         "repo:yurinoki57@60064536/heat-chronicle@1:ref:refs/heads/release/prod",
-        "repo:yurinoki57@60064536/heat-chronicle@1163265792:ref:refs/heads/main",
-        "repo:yurinoki57@60064536/heat-chronicle@1163265792:ref:refs/heads/feature/test",
-        "repo:yurinoki57@60064536/heat-chronicle@1163265792:ref:refs/heads/release/prod-extra",
-        "repo:yurinoki57@60064536/heat-chronicle@1163265792:ref:refs/tags/release/prod",
-        "repo:yurinoki57@60064536/heat-chronicle@1163265792:pull_request",
-        "repo:yurinoki57@60064536/heat-chronicle@1163265792:environment:production",
-        "repo:yurinoki57@60064536/other-repository@1163265792:ref:refs/heads/release/prod",
-        "repo:other-owner@60064536/heat-chronicle@1163265792:ref:refs/heads/release/prod",
+        "repo:yurinoki57@60064536/heat-chronicle@1519315710:ref:refs/heads/main",
+        "repo:yurinoki57@60064536/heat-chronicle@1519315710:ref:refs/heads/feature/test",
+        "repo:yurinoki57@60064536/heat-chronicle@1519315710:ref:refs/heads/release/prod-extra",
+        "repo:yurinoki57@60064536/heat-chronicle@1519315710:ref:refs/tags/release/prod",
+        "repo:yurinoki57@60064536/heat-chronicle@1519315710:pull_request",
+        "repo:yurinoki57@60064536/heat-chronicle@1519315710:environment:production",
+        "repo:yurinoki57@60064536/other-repository@1519315710:ref:refs/heads/release/prod",
+        "repo:other-owner@60064536/heat-chronicle@1519315710:ref:refs/heads/release/prod",
         ""
         ] : alltrue([
           for c in one(data.aws_iam_policy_document.github_actions_assume_role.statement).condition :
@@ -152,8 +152,8 @@ run "rename_replaces_subject_without_changing_ids" {
       alltrue([for c in one(data.aws_iam_policy_document.github_actions_assume_role.statement).condition : c.test == "StringEquals"]) &&
       tomap({ for c in one(data.aws_iam_policy_document.github_actions_assume_role.statement).condition : c.variable => toset(c.values) }) == tomap({
         "token.actions.githubusercontent.com:aud"                 = toset(["sts.amazonaws.com"])
-        "token.actions.githubusercontent.com:sub"                 = toset(["repo:renamed-owner@60064536/heat-chronicle@1163265792:ref:refs/heads/release/prod"])
-        "token.actions.githubusercontent.com:repository_id"       = toset(["1163265792"])
+        "token.actions.githubusercontent.com:sub"                 = toset(["repo:renamed-owner@60064536/heat-chronicle@1519315710:ref:refs/heads/release/prod"])
+        "token.actions.githubusercontent.com:repository_id"       = toset(["1519315710"])
         "token.actions.githubusercontent.com:repository_owner_id" = toset(["60064536"])
       })
     )
